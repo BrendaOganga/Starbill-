@@ -16,7 +16,7 @@ app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 
 db = SQLAlchemy(app)
 
-# ==================== DATABASE MODELS ====================
+# DATABASE MODELS 
 
 class Customer(db.Model):
     __tablename__ = 'customers'
@@ -102,7 +102,7 @@ class InvoiceItem(db.Model):
         }
 
 
-# ==================== API ENDPOINTS ====================
+#  API ENDPOINTS 
 
 # CUSTOMERS API
 @app.route('/api/customers', methods=['GET'])
@@ -268,7 +268,7 @@ def health():
     return jsonify({'status': 'ok'})
 
 
-# ==================== ERROR HANDLERS ====================
+#  ERROR HANDLERS 
 
 @app.errorhandler(404)
 def not_found(error):

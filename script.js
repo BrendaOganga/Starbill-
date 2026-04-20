@@ -1,7 +1,7 @@
-// API Configuration
+
 const API_BASE_URL = 'http://localhost:5000/api';
 
-// ==================== UTILITY FUNCTIONS ====================
+
 
 function showAlert(message, type = 'success') {
     const alertDiv = document.createElement('div');
@@ -124,7 +124,7 @@ async function showDashboard() {
     }
 }
 
-// ==================== CUSTOMERS ====================
+
 
 async function showCustomers() {
     showSection('customers-section');
@@ -192,7 +192,7 @@ async function addCustomer(event) {
 }
 
 async function editCustomer(customerId) {
-    // TODO: Implement edit functionality
+    
     showAlert('Edit functionality coming soon', 'info');
 }
 
@@ -208,7 +208,7 @@ async function deleteCustomer(customerId) {
     }
 }
 
-// ==================== INVOICES ====================
+
 
 async function showInvoices() {
     showSection('invoices-section');
@@ -351,7 +351,6 @@ async function deleteInvoice(invoiceId) {
     }
 }
 
-// ==================== CREATE INVOICE ====================
 
 async function showCreateInvoice() {
     showSection('create-invoice-section');
@@ -369,7 +368,7 @@ async function showCreateInvoice() {
             select.appendChild(option);
         });
 
-        // Clear form
+       
         document.getElementById('invoice-form').reset();
         document.getElementById('invoice-items-container').innerHTML = '';
         addInvoiceItem();
@@ -406,7 +405,7 @@ function addInvoiceItem() {
 
     container.insertAdjacentHTML('beforeend', itemHtml);
 
-    // Add event listeners for calculation
+    
     const newItem = document.getElementById(`item-${itemIndex}`);
     const quantityInput = newItem.querySelector('.item-quantity');
     const priceInput = newItem.querySelector('.item-price');
@@ -491,7 +490,7 @@ async function createInvoice(event) {
     }
 }
 
-// Add event listeners for total calculation
+n
 document.addEventListener('DOMContentLoaded', () => {
     document.addEventListener('input', (event) => {
         if (event.target.id === 'invoice-tax-rate' || event.target.id === 'invoice-discount') {
@@ -499,6 +498,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    // Load dashboard on page load
+    
     showDashboard();
 });
